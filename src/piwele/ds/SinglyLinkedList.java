@@ -30,15 +30,12 @@ public class SinglyLinkedList<T> implements ListAdt<T> {
     @Override
     public Boolean contains(T t) {
         SinglyNode<T> node = head;
-        if(isEmpty()){
-            return false;
-        }
-        do {
-            if(node.value.equals(t)){
-               return true;
+        while (node != null) {
+            if (node.value.equals(t)) {
+                return true;
             }
             node = node.next;
-        }while (node.next != null);
+        }
         return false;
     }
 
